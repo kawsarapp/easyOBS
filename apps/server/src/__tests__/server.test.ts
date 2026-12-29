@@ -1227,6 +1227,34 @@ describe("@kawsar/server — BroadcastEngine, SQLite persistence, RSS & HTTP API
       expect(verify.valid).toBe(true);
       expect(verify.hasSqliteDb).toBe(true);
       expect(verify.manifest?.["version"]).toBe("2.0.0");
+
+      // 8. Cross-Platform Dependency Health Checker & Safe Allowlisted 1-Click Installer
+      const depsRes = await ctx.app.inject({ method: "GET", url: "/api/v1/system/dependencies" });
+      expect(depsRes.statusCode).toBe(200);
+      const depReport = depsRes.json() as {
+        summary: { total: number; installedCount: number };
+        dependencies: Array<{ id: string; installed: boolean }>;
+      };
+      expect(depReport.summary.total).toBe(6);
+      expect(depReport.dependencies.find((d) => d.id === "node")?.installed).toBe(true);
+      expect(depReport.dependencies.find((d) => d.id === "ffmpeg")?.installed).toBe(true);
+
+      // Unknown dependency ID strictly rejected (400)
+      const badDep = await ctx.app.inject({
+        method: "POST",
+        url: "/api/v1/system/dependencies/rm_rf_evil/install",
+        payload: { dryRun: true }
+      });
+      expect(badDep.statusCode).toBe(400);
+
+      // Dry-run install on allowlisted dependency returns structured status cleanly
+      const dryDep = await ctx.app.inject({
+        method: "POST",
+        url: "/api/v1/system/dependencies/tailscale/install",
+        payload: { dryRun: true }
+      });
+      expect(dryDep.statusCode).toBe(200);
+      expect(["installed", "manual_required"]).toContain(dryDep.json().status);
     } finally {
       await ctx.close();
       fs.rmSync(tmpDir, { recursive: true, force: true });

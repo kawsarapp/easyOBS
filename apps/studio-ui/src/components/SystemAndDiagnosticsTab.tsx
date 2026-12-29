@@ -1,12 +1,15 @@
 import React, { useCallback, useEffect, useState } from "react";
 import {
   Activity,
+  AlertTriangle,
   CheckCircle2,
+  Copy,
   Cpu,
   Download,
   Gauge,
   HardDrive,
   Lock,
+  Package,
   RefreshCw,
   ShieldCheck,
   Unlock
@@ -54,8 +57,36 @@ interface SystemHealthData {
   };
 }
 
+interface DependencyItem {
+  id: "node" | "ffmpeg" | "obs" | "cloudflared" | "tailscale" | "git";
+  name: string;
+  purposeBn: string;
+  required: boolean;
+  installed: boolean;
+  version: string;
+  binaryPath: string;
+  canAutoInstall: boolean;
+  installCommand: string;
+  installState: "idle" | "installing" | "installed" | "manual_required" | "error";
+  lastLog: string;
+  lastError: string;
+}
+
+interface DependencyReport {
+  platform: string;
+  checkedAt: number;
+  summary: {
+    total: number;
+    installedCount: number;
+    missingRequiredCount: number;
+    allRequiredReady: boolean;
+  };
+  dependencies: DependencyItem[];
+}
+
 interface Props {
   onStateChanged: (next: BroadcastState) => void;
+  copyText: (text: string, label: string) => void;
   notify: (msg: string) => void;
 }
 
@@ -66,8 +97,10 @@ function formatUptime(sec: number): string {
   return `${h}h ${m}m ${s}s`;
 }
 
-export function SystemAndDiagnosticsTab({ onStateChanged, notify }: Props) {
+export function SystemAndDiagnosticsTab({ onStateChanged, copyText, notify }: Props) {
   const [data, setData] = useState<SystemHealthData | null>(null);
+  const [depReport, setDepReport] = useState<DependencyReport | null>(null);
+  const [installingId, setInstallingId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [updateMsg, setUpdateMsg] = useState("");
   const [liveLockSim, setLiveLockSim] = useState(false);
@@ -75,10 +108,15 @@ export function SystemAndDiagnosticsTab({ onStateChanged, notify }: Props) {
   const loadHealth = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await apiFetch("/api/v1/system/health");
-      if (res.ok) {
-        const json = (await res.json()) as SystemHealthData;
-        setData(json);
+      const [hRes, dRes] = await Promise.all([
+        apiFetch("/api/v1/system/health"),
+        apiFetch("/api/v1/system/dependencies")
+      ]);
+      if (hRes.ok) {
+        setData((await hRes.json()) as SystemHealthData);
+      }
+      if (dRes.ok) {
+        setDepReport((await dRes.json()) as DependencyReport);
       }
     } finally {
       setLoading(false);
@@ -181,6 +219,170 @@ export function SystemAndDiagnosticsTab({ onStateChanged, notify }: Props) {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      {/* 0. Cross-Platform Dependency Health Checker & 1-Click Auto Installer */}
+      {depReport && (
+        <div className="eo-card">
+          <div className="eo-row" style={{ justifyContent: "space-between" }}>
+            <h3>
+              <Package size={16} /> ডিপেন্ডেন্সি হেলথ চেকার ও ১-ক্লিক ইনস্টলার ({depReport.platform})
+            </h3>
+            <div className="eo-row">
+              <span
+                className={`eo-pill ${
+                  depReport.summary.allRequiredReady ? "ok" : "warn"
+                }`}
+              >
+                {depReport.summary.allRequiredReady ? (
+                  <>
+                    <CheckCircle2 size={12} /> সব প্রয়োজনীয় টুল রেডি (
+                    {depReport.summary.installedCount}/{depReport.summary.total})
+                  </>
+                ) : (
+                  <>
+                    <AlertTriangle size={12} /> {depReport.summary.missingRequiredCount}টি
+                    প্রয়োজনীয় টুল ইনস্টল নেই!
+                  </>
+                )}
+              </span>
+              <button
+                className="eo-btn"
+                onClick={async () => {
+                  const res = await apiFetch("/api/v1/system/dependencies/rescan", {
+                    method: "POST"
+                  });
+                  if (res.ok) {
+                    setDepReport((await res.json()) as DependencyReport);
+                    notify("সব ডিপেন্ডেন্সি রি-স্ক্যান সম্পন্ন হয়েছে");
+                  }
+                }}
+              >
+                <RefreshCw size={13} /> রি-স্ক্যান
+              </button>
+            </div>
+          </div>
+
+          <div className="eo-grid-2" style={{ gap: 8, alignItems: "start" }}>
+            {depReport.dependencies.map((dep) => {
+              const busy = installingId === dep.id || dep.installState === "installing";
+              return (
+                <div
+                  key={dep.id}
+                  className="eo-list-item"
+                  style={{ flexDirection: "column", alignItems: "stretch", gap: 6 }}
+                >
+                  <div
+                    className="eo-row"
+                    style={{
+                      justifyContent: "space-between",
+                      flexWrap: "nowrap",
+                      alignItems: "flex-start",
+                      gap: 8
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 6,
+                        flexWrap: "wrap",
+                        minWidth: 0
+                      }}
+                    >
+                      <strong style={{ fontSize: 13 }}>{dep.name}</strong>
+                      <span className="eo-pill" style={{ fontSize: 10.5 }}>
+                        {dep.required ? "আবশ্যক" : "ঐচ্ছিক"}
+                      </span>
+                    </div>
+                    <span
+                      style={{ flexShrink: 0, whiteSpace: "nowrap" }}
+                      className={`eo-pill ${
+                        dep.installed
+                          ? "ok"
+                          : dep.required
+                            ? "live"
+                            : "warn"
+                      }`}
+                    >
+                      {dep.installed
+                        ? "✓ ইনস্টল আছে"
+                        : busy
+                          ? "ইনস্টল হচ্ছে..."
+                          : "✕ ইনস্টল নেই"}
+                    </span>
+                  </div>
+
+                  <div style={{ fontSize: 11.5, color: "#94a3b8", wordBreak: "break-word" }}>
+                    {dep.installed ? (
+                      <span>
+                        ভার্সন: <code>{dep.version || "Detected"}</code>
+                        {dep.binaryPath ? ` · ${dep.binaryPath}` : ""}
+                      </span>
+                    ) : (
+                      <span>{dep.purposeBn}</span>
+                    )}
+                  </div>
+
+                  {!dep.installed && (
+                    <div className="eo-row">
+                      <button
+                        className="eo-btn primary"
+                        style={{ padding: "5px 10px", fontSize: 12 }}
+                        disabled={busy}
+                        onClick={async () => {
+                          setInstallingId(dep.id);
+                          try {
+                            const res = await apiFetch(
+                              `/api/v1/system/dependencies/${dep.id}/install`,
+                              {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ dryRun: false })
+                              }
+                            );
+                            if (res.ok) {
+                              const json = (await res.json()) as {
+                                message: string;
+                                report: DependencyReport;
+                              };
+                              setDepReport(json.report);
+                              notify(json.message);
+                            }
+                          } finally {
+                            setInstallingId(null);
+                          }
+                        }}
+                      >
+                        <Download size={13} />{" "}
+                        {busy ? "ইনস্টল হচ্ছে..." : "১-ক্লিক ইনস্টল"}
+                      </button>
+                      <button
+                        className="eo-btn"
+                        style={{ padding: "5px 9px", fontSize: 12 }}
+                        onClick={() => copyText(dep.installCommand, `${dep.name} ইনস্টল কমান্ড`)}
+                      >
+                        <Copy size={12} /> কমান্ড কপি
+                      </button>
+                    </div>
+                  )}
+
+                  {(dep.lastError || (dep.lastLog && !dep.installed)) && (
+                    <div
+                      className="eo-code"
+                      style={{
+                        fontSize: 11.5,
+                        color: dep.lastError ? "#fca5a5" : "#cbd5e1"
+                      }}
+                    >
+                      {dep.lastError || dep.lastLog}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       <div className="eo-grid-2" style={{ alignItems: "start" }}>
         {/* 1. Performance Mode (60fps GPU vs 30fps Lite) & Live Telemetry (F-PROD-06) */}
         <div className="eo-card">

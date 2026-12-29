@@ -221,7 +221,10 @@ export function HelpGuideModal({ open, standalone = false, onClose, copyText }: 
             <div className="eo-card">
               <h3>Windows 10 / 11 (x64) সেটআপ</h3>
               <p style={{ margin: 0, color: "#cbd5e1" }}>
-                PowerShell খুলে একবার প্রয়োজনীয় টুলগুলো ইনস্টল করুন (ইনস্টল শেষে PowerShell রিস্টার্ট করুন):
+                সবচেয়ে সহজ উপায়: GitHub থেকে নামিয়ে সরাসরি <code>Setup-Windows.bat</code>{" "}
+                ডাবল-ক্লিক করুন — মিসিং Git/Node/FFmpeg/OBS/cloudflared অটোমেটিক ইনস্টল হয়ে চালু
+                হবে! অথবা <strong>সিস্টেম, আপডেট ও ডায়াগনস্টিক (Health)</strong> ট্যাব থেকেও যেকোনো
+                মিসিং টুল ১ ক্লিকে ইনস্টল করা যাবে:
               </p>
               <CopyLine
                 label="১. প্রয়োজনীয় সফটওয়্যার (Windows winget)"
@@ -243,6 +246,15 @@ export function HelpGuideModal({ open, standalone = false, onClose, copyText }: 
 
             <div className="eo-card">
               <h3>Linux (Ubuntu / Debian / Mint / Fedora / Arch) সেটআপ</h3>
+              <p style={{ margin: 0, color: "#cbd5e1" }}>
+                সোর্স থেকে ১ ক্লিকে মিসিং Node.js, FFmpeg, OBS Studio ও cloudflared অটো-ইনস্টল করে
+                চালু করতে <code>scripts/setup-linux.sh</code> রান করুন (অথবা <strong>Health</strong>{" "}
+                ট্যাব থেকে ১ ক্লিকে ইনস্টল করুন):
+              </p>
+              <CopyLine
+                label="১-ক্লিক অটো সেটআপ ও ডিপেন্ডেন্সি ইনস্টলার (Ubuntu/Fedora/Arch)"
+                value="chmod +x scripts/setup-linux.sh && ./scripts/setup-linux.sh"
+              />
               <CopyLine
                 label="Ubuntu/Debian .deb ইনস্টল ও চালু"
                 value="sudo apt install ./easyobs_2.0.0_amd64.deb && easyobs"

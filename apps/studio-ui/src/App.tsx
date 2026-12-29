@@ -1227,6 +1227,7 @@ export function App() {
               setState(s);
               setDraft(s.preview);
             }}
+            copyText={copyText}
             notify={notify}
           />
         )}

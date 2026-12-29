@@ -55,6 +55,7 @@ import { EasyObsDatabase } from "./db/database.js";
 import { BroadcastEngine } from "./engine/broadcastEngine.js";
 import { AdProofAndSchedulerService } from "./services/adProofService.js";
 import { AiDirectorMojoService } from "./services/aiDirectorMojoService.js";
+import { DependencyHealthService, DependencyId } from "./services/dependencyService.js";
 import { generateDiagnosticZip } from "./services/diagnosticService.js";
 import { MultiPlatformService } from "./services/multiPlatformService.js";
 import { ProductionToolsService } from "./services/productionToolsService.js";
@@ -95,6 +96,7 @@ export interface EasyObsServerContext {
   aiDirector: AiDirectorMojoService;
   tvData: TvDataOpsService;
   systemHealth: SystemHealthService;
+  dependencies: DependencyHealthService;
   updater: SafeIdleUpdateService;
   dataDir: string;
   close: () => Promise<void>;
@@ -170,6 +172,7 @@ export async function createEasyObsServer(
     initialBrandId: engine.getActiveBrandId()
   });
   const systemHealth = new SystemHealthService(dataDir);
+  const dependencies = new DependencyHealthService();
   const updater = new SafeIdleUpdateService();
   const auth = new LocalTokenAuthAdapter();
   const storage = new LocalStorageAdapter(uploadsRoot);
@@ -1954,6 +1957,38 @@ export async function createEasyObsServer(
     return reply.send(bundle.buffer);
   });
 
+  // --- Cross-Platform Dependency Health Checker & Safe 1-Click Installer ---
+
+  const DependencyIdSchema = z.enum(["node", "ffmpeg", "obs", "cloudflared", "tailscale", "git"]);
+
+  app.get("/api/v1/system/dependencies", async () => {
+    return dependencies.scanAll();
+  });
+
+  app.post("/api/v1/system/dependencies/rescan", async () => {
+    return dependencies.scanAll();
+  });
+
+  app.post("/api/v1/system/dependencies/:id/install", async (req, reply) => {
+    const guard = requireCapability(req, reply, "security");
+    if (!guard.ok) return;
+    const parsedId = DependencyIdSchema.safeParse((req.params as { id: string }).id);
+    if (!parsedId.success) {
+      return reply.code(400).send({ error: "Unsupported dependency ID" });
+    }
+    const body = z
+      .object({ dryRun: z.boolean().default(false) })
+      .safeParse(req.body ?? {});
+    const dryRun = body.success ? body.data.dryRun : false;
+    const result = await dependencies.installDependency(parsedId.data as DependencyId, { dryRun });
+    engine.recordExternalAudit(
+      guard.actor,
+      "system:dep_install",
+      `Dependency "${parsedId.data}" install -> ${result.status} (${result.message.slice(0, 100)})`
+    );
+    return result;
+  });
+
   // --- Phase 7: Real Multi-Platform Connect Hub, Active Dual-Canvas Relay, Unified Chat & Donation Alerts ---
 
   app.get("/api/v1/multiplatform", async () => {
@@ -2751,6 +2786,7 @@ export async function createEasyObsServer(
     aiDirector,
     tvData,
     systemHealth,
+    dependencies,
     updater,
     dataDir,
     close
