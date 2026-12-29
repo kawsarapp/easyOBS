@@ -39,7 +39,12 @@ easyOBS/
 
 ---
 
-## Quick Start (Windows & Linux)
+### 1-Click Auto-Setup (Auto-Installs Missing Dependencies)
+- **Windows 10/11:** Double-click `Setup-Windows.bat` (auto-installs missing `Git`, `Node.js LTS`, `FFmpeg`, `OBS Studio`, `cloudflared` via `winget`, opens LAN port `4780`, builds & launches).
+- **Linux (Ubuntu/Debian/Fedora/Arch):** Run `bash scripts/setup-linux.sh` (or `sudo apt install ./easyobs_2.0.0_amd64.deb`).
+- **In-App Health Installer:** Open **System, Update & Diagnostics** inside easyOBS anytime to inspect `Node.js`, `FFmpeg`, `OBS Studio`, `cloudflared`, `Tailscale`, and `Git` and install missing tools with 1 click.
+
+### Manual Quick Start (Windows & Linux)
 
 Requires **Node.js >= 22.13** (Node 24 LTS recommended) and **FFmpeg** in `PATH`.
 

@@ -40,4 +40,5 @@ Name: "{group}\Uninstall easyOBS Studio"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\easyOBS Studio"; Filename: "{app}\Start-easyOBS.bat"; Tasks: desktopicon
 
 [Run]
+Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\setup-windows.ps1"" -DepsOnly"; Description: "Auto-check & install missing FFmpeg / OBS Studio / cloudflared (winget)"; Flags: postinstall runascurrentuser skipifsilent
 Filename: "{app}\Start-easyOBS.bat"; Description: "Launch easyOBS Studio now"; Flags: nowait postinstall skipifsilent shellexec

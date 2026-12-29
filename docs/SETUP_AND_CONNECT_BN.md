@@ -8,7 +8,12 @@
 
 ## ১. Windows 10 / 11 PC-তে সেটআপ
 
-### ক. প্রয়োজনীয় সফটওয়্যার ইনস্টল (শুধু প্রথমবার)
+### সবচেয়ে সহজ উপায় — ১-ক্লিক অটো সেটআপ (`Setup-Windows.bat`)
+GitHub থেকে রিপো নামিয়ে শুধু **`Setup-Windows.bat`** ডাবল-ক্লিক করুন (অথবা PowerShell-এ চালান `powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1`):
+- পিসিতে `Git`, `Node.js LTS`, `FFmpeg`, `OBS Studio` বা `cloudflared` যেটা ইনস্টল না থাকবে, সেটা `winget` দিয়ে **অটোমেটিক ইনস্টল** করে নেবে, Windows Firewall পোর্ট `4780` খুলে দেবে, বিল্ড করে `easyOBS` চালু করে দেবে!
+- পরবর্তীতে কোনো টুল মিসিং থাকলে অ্যাপের **`সিস্টেম, আপডেট ও ডায়াগনস্টিক`** (Health) ট্যাবেই লাইভ চেক করে **`১-ক্লিক ইনস্টল`** বাটন থেকে ইনস্টল করা যাবে।
+
+### ক. ম্যানুয়ালি প্রয়োজনীয় সফটওয়্যার ইনস্টল (ঐচ্ছিক)
 Windows-এ **PowerShell** খুলে নিচের কমান্ডগুলো চালান (Node 24-এ বিল্ট-ইন SQLite থাকায় আলাদা কোনো C++ Build Tools লাগবে না):
 
 ```powershell
@@ -62,14 +67,13 @@ easyobs
 systemctl --user enable --now kawsar-easyobs
 ```
 
-### সোর্স থেকে (যেকোনো Linux ডিস্ট্রো)
+### সোর্স থেকে ১-ক্লিক অটো সেটআপ (যেকোনো Linux ডিস্ট্রো — Ubuntu/Debian/Fedora/Arch)
 ```bash
 git clone https://github.com/kawsarapp/easyOBS.git
 cd easyOBS
-npm install
-npm run build
-npm run start:watchdog
+bash scripts/setup-linux.sh
 ```
+*(এটি অটোমেটিক `git`, `node`, `ffmpeg`, `obs-studio` ও `cloudflared` চেক করে যেটা নেই তা ইনস্টল করে বিল্ড ও Watchdog চালু করে দেবে।)*
 
 ---
 

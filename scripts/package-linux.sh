@@ -89,6 +89,7 @@ Architecture: ${ARCH}
 Installed-Size: ${INSTALLED_KB}
 Maintainer: Kawsar <kawsar@easyobs.local>
 Depends: nodejs (>= 22.13.0) | node, ffmpeg
+Recommends: obs-studio
 Description: easyOBS — Production OBS Broadcast Studio Suite (by Kawsar)
  Cross-platform Bangla & English OBS newsroom graphics, 60fps ticker,
  L-Band ads with Proof-of-Play, multi-sport scoreboard & instant replay,

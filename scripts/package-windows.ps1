@@ -13,6 +13,9 @@ New-Item -ItemType Directory -Force -Path $OutDir, $StageDir | Out-Null
 
 Copy-Item (Join-Path $RootDir "package.json") $StageDir
 Copy-Item -Recurse (Join-Path $RootDir "assets") (Join-Path $StageDir "assets")
+New-Item -ItemType Directory -Force -Path (Join-Path $StageDir "scripts") | Out-Null
+Copy-Item (Join-Path $RootDir "scripts\setup-windows.ps1") (Join-Path $StageDir "scripts\setup-windows.ps1")
+Copy-Item (Join-Path $RootDir "Setup-Windows.bat") (Join-Path $StageDir "Setup-Windows.bat")
 
 foreach ($pkg in @("shared", "obs-bridge", "media-worker")) {
     $dest = Join-Path $StageDir "packages\$pkg"
