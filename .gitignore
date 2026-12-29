@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+dist-packages/
+apps/desktop/target/
+build/
+.vite/
+*.tsbuildinfo
+
+# Local runtime data & SQLite databases
+data/
+uploads/
+*.db
+*.db-shm
+*.db-wal
+*.db.bak-*
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

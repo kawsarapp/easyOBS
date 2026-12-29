@@ -1,0 +1,35 @@
+{
+  "name": "@kawsar/easyobs",
+  "version": "2.0.0",
+  "private": true,
+  "description": "easyOBS — Production-grade Cross-Platform (Windows & Linux) OBS Broadcast Studio Suite by Kawsar",
+  "author": "Kawsar",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@kawsar/shared && npm run build --workspace=@kawsar/obs-bridge && npm run build --workspace=@kawsar/media-worker && npm run build --workspace=@kawsar/server && npm run build --workspace=@kawsar/overlay && npm run build --workspace=@kawsar/studio-ui",
+    "dev:server": "npm run dev --workspace=@kawsar/server",
+    "dev:overlay": "npm run dev --workspace=@kawsar/overlay",
+    "dev:ui": "npm run dev --workspace=@kawsar/studio-ui",
+    "start": "npm run start --workspace=@kawsar/server",
+    "start:watchdog": "npm run start:watchdog --workspace=@kawsar/server",
+    "typecheck": "npm run typecheck --workspace=@kawsar/shared && npm run typecheck --workspace=@kawsar/obs-bridge && npm run typecheck --workspace=@kawsar/media-worker && npm run typecheck --workspace=@kawsar/server && npm run typecheck --workspace=@kawsar/overlay && npm run typecheck --workspace=@kawsar/studio-ui",
+    "test": "vitest run",
+    "test:soak": "node scripts/soak-test.mjs --cycles=250",
+    "test:watch": "vitest",
+    "package:linux": "bash scripts/package-linux.sh"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

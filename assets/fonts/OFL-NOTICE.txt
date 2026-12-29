@@ -1,0 +1,7 @@
+Offline Font Bundle for easyOBS (@kawsar/easyobs)
+===================================================
+The Noto Sans Bengali, Noto Serif Bengali, and Noto Sans font files in this
+directory are open-source fonts licensed under the SIL Open Font License 1.1
+(https://openfontlicense.org/). They are bundled directly so easyOBS renders
+crisp Bengali conjuncts (যুক্তবর্ণ) identically on Windows and Linux without
+requiring internet access or system-installed fonts.
