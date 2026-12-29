@@ -1,0 +1,453 @@
+@font-face {
+  font-family: "Noto Sans Bengali";
+  src: url("/assets/fonts/NotoSansBengali-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Bengali";
+  src: url("/assets/fonts/NotoSansBengali-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Bengali";
+  src: url("/assets/fonts/NotoSansBengali-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --bg: #070b14;
+  --panel: #0f1626;
+  --panel-2: #161f33;
+  --border: #24314c;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --live: #dc2626;
+  --preview: #f59e0b;
+  --ok: #10b981;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.eo-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.eo-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  background: rgba(11, 17, 32, 0.96);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.eo-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eo-logo-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #dc2626, #f59e0b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #fff;
+  font-size: 14px;
+}
+
+.eo-title {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.eo-subtitle {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.eo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.eo-pill.ok {
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.eo-pill.warn {
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.eo-pill.live {
+  color: #fecaca;
+  background: rgba(220, 38, 38, 0.2);
+  border-color: rgba(220, 38, 38, 0.6);
+}
+
+.eo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.eo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.eo-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: #1e293b;
+}
+
+.eo-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.eo-btn.primary {
+  background: linear-gradient(135deg, #16a34a, #059669);
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+.eo-btn.primary.dirty {
+  background: linear-gradient(135deg, #dc2626, #ea580c);
+  border-color: #f97316;
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.4);
+}
+
+.eo-btn.danger {
+  background: rgba(220, 38, 38, 0.18);
+  border-color: rgba(220, 38, 38, 0.6);
+  color: #fca5a5;
+}
+
+.eo-btn.danger.active {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* Monitors (Preview vs On-Air) */
+.eo-main {
+  padding: 14px 16px 28px;
+  max-width: 1520px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.eo-monitors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 14px;
+}
+
+.eo-shell.dock-mode .eo-monitors {
+  grid-template-columns: 1fr;
+}
+
+.eo-monitor-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.eo-monitor-card.preview {
+  border-top: 3px solid var(--preview);
+}
+
+.eo-monitor-card.live {
+  border-top: 3px solid var(--live);
+}
+
+.eo-monitor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(2, 6, 23, 0.65);
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.eo-monitor-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #020617;
+  overflow: hidden;
+}
+
+.eo-monitor-frame.portrait {
+  aspect-ratio: 9 / 16;
+  max-height: 460px;
+  margin: 0 auto;
+}
+
+.eo-monitor-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Tabs */
+.eo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.eo-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--panel);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.eo-tab.active {
+  background: var(--panel-2);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Cards & Forms */
+.eo-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+}
+
+.eo-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eo-card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.eo-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.eo-input,
+.eo-select,
+.eo-textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #090e1a;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.eo-input:focus,
+.eo-select:focus,
+.eo-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.eo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.eo-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.eo-switch input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+/* 8 Design Template Grid */
+.eo-design-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.eo-design-card {
+  text-align: left;
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: #0b1120;
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eo-design-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+}
+
+.eo-design-swatch {
+  height: 22px;
+  border-radius: 6px;
+  display: flex;
+  overflow: hidden;
+}
+
+.eo-design-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.eo-design-desc {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Ticker & List Rows */
+.eo-list-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #0a1020;
+  border: 1px solid var(--border);
+}
+
+.eo-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #050811;
+  border: 1px solid var(--border);
+  color: #7dd3fc;
+  word-break: break-all;
+  flex: 1;
+}
+
+.eo-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 99;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #0f172a;
+  border: 1px solid var(--accent);
+  color: #f8fafc;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 960px) {
+  .eo-monitors {
+    grid-template-columns: 1fr;
+  }
+}
