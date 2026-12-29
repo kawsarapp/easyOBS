@@ -1,0 +1,1985 @@
+/* Bundled Offline Bangla & English Fonts for Windows + Linux OBS CEF */
+@font-face {
+  font-family: "Noto Sans Bengali";
+  src: url("/assets/fonts/NotoSansBengali-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Sans Bengali";
+  src: url("/assets/fonts/NotoSansBengali-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Sans Bengali";
+  src: url("/assets/fonts/NotoSansBengali-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Sans Bengali";
+  src: url("/assets/fonts/NotoSansBengali-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Sans Bengali";
+  src: url("/assets/fonts/NotoSansBengali-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Serif Bengali";
+  src: url("/assets/fonts/NotoSerifBengali-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Serif Bengali";
+  src: url("/assets/fonts/NotoSerifBengali-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/assets/fonts/NotoSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/assets/fonts/NotoSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/assets/fonts/NotoSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.kawsar-stage-viewport {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: transparent;
+}
+
+.kawsar-stage-viewport.demo-bg {
+  background: radial-gradient(circle at 25% 25%, #1e293b 0%, #090d16 70%);
+}
+
+.kawsar-canvas {
+  position: relative;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  overflow: hidden;
+  transform-origin: center center;
+  user-select: none;
+  color: var(--eo-text, #ffffff);
+  --eo-primary: #b91c1c;
+  --eo-accent: #facc15;
+  --eo-surface: rgba(15, 23, 42, 0.94);
+  --eo-surface-alt: rgba(10, 15, 30, 0.96);
+  --eo-text: #ffffff;
+  --eo-text-muted: #cbd5e1;
+  --eo-radius: 6px;
+  --eo-border: rgba(255, 255, 255, 0.16);
+}
+
+/* 8 Distinct TV Broadcast Designs */
+.kawsar-canvas.design-1 {
+  --eo-surface: rgba(15, 23, 42, 0.94);
+  --eo-surface-alt: rgba(9, 13, 24, 0.98);
+  --eo-radius: 4px;
+}
+
+.kawsar-canvas.design-2 {
+  --eo-surface: rgba(11, 24, 58, 0.95);
+  --eo-surface-alt: rgba(7, 15, 38, 0.98);
+  --eo-radius: 6px;
+}
+
+.kawsar-canvas.design-3 {
+  --eo-surface: rgba(24, 16, 12, 0.95);
+  --eo-surface-alt: rgba(38, 12, 12, 0.98);
+  --eo-radius: 2px;
+}
+
+.kawsar-canvas.design-4 {
+  --eo-surface: rgba(6, 32, 43, 0.94);
+  --eo-surface-alt: rgba(4, 24, 32, 0.98);
+  --eo-radius: 10px;
+}
+
+.kawsar-canvas.design-5 {
+  --eo-surface: rgba(248, 250, 252, 0.97);
+  --eo-surface-alt: rgba(226, 232, 240, 0.98);
+  --eo-text: #0f172a;
+  --eo-text-muted: #334155;
+  --eo-border: rgba(15, 23, 42, 0.14);
+  --eo-radius: 4px;
+  --eo-alert-tag-text: #ffffff;
+}
+
+.kawsar-canvas.design-6 {
+  --eo-surface: rgba(14, 12, 30, 0.96);
+  --eo-surface-alt: rgba(9, 8, 22, 0.98);
+  --eo-border: rgba(234, 179, 8, 0.45);
+  --eo-radius: 8px;
+}
+
+.kawsar-canvas.design-7 {
+  --eo-surface: linear-gradient(135deg, rgba(49, 18, 92, 0.94), rgba(17, 24, 39, 0.95));
+  --eo-surface-alt: rgba(17, 24, 39, 0.97);
+  --eo-radius: 14px;
+  --eo-alert-tag-text: #ffffff;
+}
+
+.kawsar-canvas.design-8 {
+  --eo-surface: rgba(15, 23, 42, 0.78);
+  --eo-surface-alt: rgba(15, 23, 42, 0.86);
+  --eo-border: rgba(56, 189, 248, 0.35);
+  --eo-radius: 14px;
+}
+
+.kawsar-canvas.design-8:not(.lite-mode) .kawsar-glass {
+  backdrop-filter: blur(12px);
+}
+
+/* Top Bar: LIVE, Clock, Location, Logo */
+.kawsar-top-bar {
+  position: absolute;
+  top: 42px;
+  left: 52px;
+  right: 52px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 20;
+  gap: 20px;
+}
+
+.kawsar-canvas.aspect-9x16 .kawsar-top-bar {
+  top: 150px;
+  left: 36px;
+  right: 36px;
+}
+
+.kawsar-status-cluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.kawsar-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  background: #dc2626;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.03em;
+  border-radius: var(--eo-radius);
+  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.45);
+}
+
+.kawsar-live-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #ffffff;
+  animation: kawsarPulse 1.2s ease-in-out infinite;
+}
+
+.kawsar-canvas.lite-mode .kawsar-live-dot {
+  animation: none;
+}
+
+@keyframes kawsarPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+.kawsar-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  background: var(--eo-surface);
+  color: var(--eo-text);
+  border: 1px solid var(--eo-border);
+  border-radius: var(--eo-radius);
+  font-size: 22px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+.kawsar-meta-divider {
+  opacity: 0.45;
+}
+
+.kawsar-brand-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 20px;
+  background: var(--eo-surface);
+  border: 1px solid var(--eo-border);
+  border-top: 4px solid var(--eo-primary);
+  border-radius: var(--eo-radius);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+}
+
+.kawsar-brand-logo {
+  display: block;
+  object-fit: contain;
+}
+
+.kawsar-brand-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--eo-text);
+  white-space: nowrap;
+}
+
+/* Bottom Broadcast Dock (Breaking + Lower Third + Ticker) */
+.kawsar-bottom-stack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 30;
+}
+
+.kawsar-canvas.aspect-9x16 .kawsar-bottom-stack {
+  bottom: 286px;
+}
+
+.kawsar-alert-ribbon {
+  margin: 0 52px 12px 52px;
+  display: flex;
+  align-items: stretch;
+  border-radius: var(--eo-radius);
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  animation: kawsarSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kawsar-canvas.aspect-9x16 .kawsar-alert-ribbon {
+  margin: 0 32px 12px 32px;
+}
+
+.kawsar-alert-tag {
+  padding: 10px 24px;
+  background: var(--eo-accent);
+  color: var(--eo-alert-tag-text, #0f172a);
+  font-weight: 800;
+  font-size: 24px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+.kawsar-alert-tag.breaking {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.kawsar-alert-body {
+  flex: 1;
+  padding: 10px 24px;
+  background: var(--eo-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 25px;
+  display: flex;
+  align-items: center;
+}
+
+.kawsar-lower-third {
+  margin: 0 52px 14px 52px;
+  background: var(--eo-surface);
+  border: 1px solid var(--eo-border);
+  border-left: 10px solid var(--eo-primary);
+  border-radius: var(--eo-radius);
+  padding: 18px 28px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
+  animation: kawsarSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kawsar-canvas.aspect-9x16 .kawsar-lower-third {
+  margin: 0 32px 14px 32px;
+  padding: 18px 22px;
+}
+
+.kawsar-lt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+}
+
+.kawsar-lt-headline {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--eo-text);
+}
+
+.kawsar-canvas.aspect-9x16 .kawsar-lt-headline {
+  font-size: 34px;
+}
+
+.kawsar-lt-sub {
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--eo-text-muted);
+  line-height: 1.3;
+}
+
+.kawsar-lt-reporter {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  font-size: 20px;
+}
+
+.kawsar-canvas.design-5 .kawsar-lt-reporter {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+.kawsar-lt-reporter-name {
+  font-weight: 800;
+  color: var(--eo-accent);
+}
+
+.kawsar-canvas.design-5 .kawsar-lt-reporter-name {
+  color: var(--eo-primary);
+}
+
+.kawsar-lt-reporter-role {
+  color: var(--eo-text-muted);
+  font-weight: 500;
+}
+
+/* 60fps GPU Scrolling News Ticker */
+.kawsar-ticker-bar {
+  height: 68px;
+  display: flex;
+  align-items: stretch;
+  background: var(--eo-surface-alt);
+  border-top: 3px solid var(--eo-accent);
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.kawsar-ticker-label {
+  flex: 0 0 auto;
+  padding: 0 28px;
+  background: var(--eo-primary);
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+  box-shadow: 8px 0 18px rgba(0, 0, 0, 0.35);
+}
+
+.kawsar-ticker-viewport {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.kawsar-ticker-track {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  will-change: transform;
+  animation-name: kawsarTickerScrollLtr;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.kawsar-ticker-track.rtl {
+  animation-name: kawsarTickerScrollRtl;
+}
+
+.kawsar-ticker-group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.kawsar-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--eo-text);
+  padding: 0 18px;
+}
+
+.kawsar-ticker-source {
+  margin-left: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--eo-accent);
+  opacity: 0.9;
+}
+
+.kawsar-ticker-sep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  color: var(--eo-accent);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.kawsar-ticker-sep img {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+}
+
+@keyframes kawsarTickerScrollLtr {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes kawsarTickerScrollRtl {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kawsarSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 4 Ad Slots */
+.kawsar-ad-corner {
+  position: absolute;
+  top: 145px;
+  right: 52px;
+  z-index: 25;
+  max-width: 300px;
+  max-height: 220px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.kawsar-ad-side {
+  position: absolute;
+  top: 50%;
+  right: 40px;
+  transform: translateY(-50%);
+  z-index: 25;
+  max-width: 320px;
+  max-height: 560px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+
+.kawsar-ad-bottom {
+  position: absolute;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  z-index: 35;
+  max-width: 1100px;
+  max-height: 150px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+}
+
+.kawsar-ad-fullscreen {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kawsar-ad-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.kawsar-ad-fullscreen .kawsar-ad-media {
+  object-fit: cover;
+}
+
+/* Emergency BRB / Panic Slate */
+.kawsar-brb-slate {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  background: radial-gradient(circle at center, #1e293b 0%, #020617 85%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px;
+  color: #ffffff;
+}
+
+.kawsar-brb-badge {
+  padding: 10px 26px;
+  border-radius: 999px;
+  background: #dc2626;
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 28px;
+}
+
+.kawsar-brb-title {
+  font-size: 62px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.kawsar-brb-sub {
+  font-size: 34px;
+  color: #cbd5e1;
+  max-width: 1100px;
+}
+
+/* Preview Platform Safe-Zone Guides */
+.kawsar-safezone-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+}
+
+.kawsar-safe-box {
+  position: absolute;
+  border: 2px dashed rgba(56, 189, 248, 0.85);
+}
+
+.kawsar-danger-zone {
+  position: absolute;
+  background: rgba(239, 68, 68, 0.18);
+  border: 2px dashed rgba(239, 68, 68, 0.8);
+  color: #fecaca;
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Phase 2: Editorial Info Card (Quote, Highlights, PiP Inset) */
+.kawsar-info-card {
+  position: absolute;
+  top: 170px;
+  width: 560px;
+  max-width: 44%;
+  z-index: 28;
+  background: var(--eo-surface);
+  border: 1px solid var(--eo-border);
+  border-top: 6px solid var(--eo-primary);
+  border-radius: var(--eo-radius);
+  padding: 24px 26px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.52);
+  animation: kawsarSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kawsar-info-card.pos-right {
+  right: var(--eo-safe-margin, 52px);
+}
+
+.kawsar-info-card.pos-left {
+  left: var(--eo-safe-margin, 52px);
+}
+
+.kawsar-canvas.aspect-9x16 .kawsar-info-card {
+  top: 290px;
+  left: 36px;
+  right: 36px;
+  width: auto;
+  max-width: none;
+}
+
+.kawsar-info-title {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 4px;
+  background: var(--eo-primary);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.kawsar-quote-mark {
+  font-size: 56px;
+  line-height: 0.7;
+  color: var(--eo-accent);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.kawsar-quote-text {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--eo-text);
+}
+
+.kawsar-quote-author {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--eo-border);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.kawsar-quote-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 2px solid var(--eo-accent);
+}
+
+.kawsar-highlights-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kawsar-highlights-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--eo-text);
+}
+
+.kawsar-highlights-bullet {
+  flex: 0 0 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--eo-accent);
+  margin-top: 10px;
+}
+
+.kawsar-pip-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #020617;
+  border: 2px solid var(--eo-border);
+}
+
+.kawsar-pip-frame img,
+.kawsar-pip-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Phase 2: Dynamic Corner QR Code Overlay */
+.kawsar-qr-card {
+  position: absolute;
+  z-index: 36;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  border-radius: 12px;
+  padding: 12px;
+  border: 3px solid var(--eo-primary);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: kawsarSlideUp 0.3s ease;
+}
+
+.kawsar-qr-card.pos-bottom-right {
+  right: 52px;
+  bottom: 325px;
+}
+
+.kawsar-qr-card.pos-bottom-left {
+  left: 52px;
+  bottom: 325px;
+}
+
+.kawsar-qr-card.pos-top-right {
+  right: 52px;
+  top: 155px;
+}
+
+.kawsar-qr-card.pos-top-left {
+  left: 52px;
+  top: 155px;
+}
+
+.kawsar-qr-caption {
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+  max-width: 220px;
+  line-height: 1.25;
+}
+
+/* Phase 2: TV-Style L-Band (L-Shape) Sponsor Ad Overlay */
+.kawsar-lband-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 52;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border-left: 4px solid var(--eo-accent);
+  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  animation: kawsarSlideUp 0.35s ease;
+}
+
+.kawsar-lband-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 53;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 36px;
+  border-top: 4px solid var(--eo-accent);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  animation: kawsarSlideUp 0.35s ease;
+}
+
+.kawsar-lband-media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.kawsar-lband-text {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* Phase 3: Sports Live Broadcast Scoreboards, Cards, Stingers & Replay */
+.kawsar-sports-root {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  color: var(--sp-text, #ffffff);
+}
+
+.kawsar-replay-badge {
+  position: absolute;
+  top: 44px;
+  right: 52px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 800;
+  box-shadow: 0 12px 30px rgba(220, 38, 38, 0.5);
+}
+
+.kawsar-replay-speed {
+  padding: 2px 10px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fde047;
+  font-size: 20px;
+}
+
+.kawsar-cricket-bug {
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  bottom: 36px;
+  display: grid;
+  grid-template-columns: auto 1fr 1.15fr;
+  background: var(--sp-surface, rgba(10, 19, 41, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 4px solid var(--sp-accent, #facc15);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+}
+
+.kawsar-cricket-team-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  color: #ffffff;
+}
+
+.kawsar-team-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.kawsar-cricket-short {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.kawsar-cricket-vs {
+  font-size: 16px;
+  opacity: 0.85;
+}
+
+.kawsar-cricket-score {
+  font-size: 46px;
+  font-weight: 900;
+  color: #fef08a;
+  line-height: 1;
+}
+
+.kawsar-cricket-overs {
+  font-size: 22px;
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+.kawsar-cricket-batters {
+  padding: 12px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.kawsar-batter-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22px;
+  opacity: 0.85;
+}
+
+.kawsar-batter-row.striker {
+  opacity: 1;
+  font-weight: 700;
+  color: var(--sp-accent, #facc15);
+}
+
+.kawsar-cricket-meta {
+  padding: 12px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  font-size: 20px;
+}
+
+.kawsar-meta-k {
+  color: var(--sp-muted, #cbd5e1);
+  font-weight: 600;
+}
+
+.kawsar-bowler-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kawsar-over-balls {
+  display: flex;
+  gap: 6px;
+}
+
+.kawsar-ball-chip {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.kawsar-ball-chip.four {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.kawsar-ball-chip.six {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.kawsar-ball-chip.w {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* Generic Multi-Sport Scorebug (Football, Badminton, Volleyball, Kabaddi, Basketball) */
+.kawsar-generic-bug {
+  position: absolute;
+  top: 44px;
+  left: 52px;
+  background: var(--sp-surface, rgba(10, 19, 41, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+
+.kawsar-gen-period {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 6px 18px;
+  background: var(--sp-primary, #1d4ed8);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.kawsar-gen-clock {
+  color: #fef08a;
+}
+
+.kawsar-gen-teams {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  gap: 14px;
+}
+
+.kawsar-gen-team {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 14px;
+}
+
+.kawsar-gen-name {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.kawsar-gen-score {
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--sp-accent, #facc15);
+}
+
+.kawsar-gen-sets {
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.kawsar-gen-sep {
+  font-size: 32px;
+  font-weight: 800;
+  opacity: 0.5;
+}
+
+.kawsar-card-dot.red {
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* Tournament & Stats Full Card */
+.kawsar-sports-card-modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%);
+  width: 1240px;
+  max-width: 90%;
+  background: var(--sp-surface, rgba(10, 19, 41, 0.96));
+  border: 2px solid var(--sp-accent, #facc15);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.65);
+  animation: kawsarSlideUp 0.35s ease;
+}
+
+.kawsar-sc-header {
+  padding: 16px 28px;
+  background: var(--sp-primary, #1d4ed8);
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.kawsar-sc-sub {
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+.kawsar-sc-body {
+  padding: 24px 28px;
+}
+
+.kawsar-sc-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--sp-accent, #facc15);
+  margin-bottom: 14px;
+}
+
+.kawsar-sc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 20px;
+}
+
+.kawsar-sc-table th,
+.kawsar-sc-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.kawsar-xi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  font-size: 22px;
+}
+
+.kawsar-xi-grid h4 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: var(--sp-accent, #facc15);
+}
+
+.kawsar-xi-row {
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+.kawsar-fixture-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  font-size: 23px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Sports Stinger Overlay */
+.kawsar-sports-stinger {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  padding: 28px 72px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #b91c1c, #f59e0b);
+  color: #ffffff;
+  text-align: center;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+  border: 4px solid #fef08a;
+  animation: kawsarSlideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 80;
+}
+
+.kawsar-sports-stinger.stinger-four {
+  background: linear-gradient(135deg, #1d4ed8, #0284c7);
+}
+
+.kawsar-sports-stinger.stinger-six {
+  background: linear-gradient(135deg, #7c3aed, #d97706);
+}
+
+.kawsar-sports-stinger.stinger-wicket {
+  background: linear-gradient(135deg, #991b1b, #dc2626);
+}
+
+.kawsar-sports-stinger.stinger-goal {
+  background: linear-gradient(135deg, #047857, #10b981);
+}
+
+.kawsar-stinger-title {
+  font-size: 76px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+}
+
+.kawsar-stinger-sub {
+  margin-top: 8px;
+  font-size: 30px;
+  font-weight: 700;
+  color: #fef9c3;
+}
+
+/* Phase 3: Social Live Engagement Overlays (Comment Pin, Poll, Viewers) */
+.kawsar-viewer-pill {
+  position: absolute;
+  top: 120px;
+  left: 52px;
+  z-index: 32;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f8fafc;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.kawsar-poll-card {
+  position: absolute;
+  top: 185px;
+  left: 52px;
+  width: 520px;
+  z-index: 38;
+  background: var(--eo-surface, rgba(15, 23, 42, 0.94));
+  border: 2px solid var(--eo-accent, #facc15);
+  border-radius: 12px;
+  padding: 18px 22px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  animation: kawsarSlideUp 0.3s ease;
+}
+
+.kawsar-poll-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: var(--eo-primary, #b91c1c);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.kawsar-poll-q {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+
+.kawsar-poll-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kawsar-poll-opt-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.kawsar-poll-track {
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.kawsar-poll-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--eo-primary, #dc2626), var(--eo-accent, #facc15));
+  transition: width 0.35s ease;
+}
+
+.kawsar-comment-pin {
+  position: absolute;
+  left: 52px;
+  bottom: 320px;
+  max-width: 820px;
+  z-index: 39;
+  background: var(--eo-surface, rgba(15, 23, 42, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-left: 8px solid #2563eb;
+  border-radius: 12px;
+  padding: 14px 22px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58);
+  animation: kawsarSlideUp 0.3s ease;
+}
+
+.kawsar-comment-plat {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.kawsar-comment-plat.plat-facebook {
+  background: #1877f2;
+}
+
+.kawsar-comment-plat.plat-youtube {
+  background: #ff0000;
+}
+
+.kawsar-comment-plat.plat-manual {
+  background: #059669;
+}
+
+.kawsar-comment-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.kawsar-comment-avatar,
+.kawsar-comment-initial {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  flex: 0 0 56px;
+  object-fit: cover;
+  background: #1d4ed8;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.kawsar-comment-author {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--eo-accent, #facc15);
+}
+
+.kawsar-comment-msg {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Phase 4: WebRTC Podcast, Multi-Guest Stage & Multi-Camera Program */
+.kawsar-guest-stage-root {
+  position: absolute;
+  inset: 0;
+  padding: 34px 44px 90px 44px;
+  background: radial-gradient(circle at 20% 15%, #1e293b 0%, #070b14 75%);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kawsar-stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.kawsar-stage-title {
+  flex: 1;
+  font-size: 32px;
+  font-weight: 800;
+  color: #f8fafc;
+  text-align: center;
+  padding: 8px 24px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.kawsar-stage-brand {
+  padding: 10px 22px;
+  border-radius: 8px;
+  background: var(--eo-primary, #b91c1c);
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.kawsar-stage-grid {
+  flex: 1;
+  display: grid;
+  gap: 18px;
+  min-height: 0;
+}
+
+.kawsar-stage-grid.layout-side_by_side {
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+
+.kawsar-stage-grid.layout-grid.count-1 {
+  grid-template-columns: 1fr;
+}
+.kawsar-stage-grid.layout-grid.count-2 {
+  grid-template-columns: 1fr 1fr;
+}
+.kawsar-stage-grid.layout-grid.count-3,
+.kawsar-stage-grid.layout-grid.count-4 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.kawsar-stage-grid.layout-grid.count-5,
+.kawsar-stage-grid.layout-grid.count-6 {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr 1fr;
+}
+.kawsar-stage-grid.layout-grid.count-7,
+.kawsar-stage-grid.layout-grid.count-8 {
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 1fr 1fr;
+}
+
+.kawsar-stage-grid.layout-main_plus_side,
+.kawsar-stage-grid.layout-screen_focus {
+  grid-template-columns: 2.4fr 1fr;
+}
+
+.kawsar-stage-main-pane {
+  display: flex;
+  min-height: 0;
+}
+
+.kawsar-stage-side-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+.kawsar-stage-pip-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+.kawsar-stage-pip-box {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  width: 440px;
+  height: 260px;
+  z-index: 12;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+}
+
+.kawsar-stage-pip-box .kawsar-guest-standby {
+  display: none;
+}
+
+.kawsar-stage-pip-box .kawsar-guest-avatar-circle {
+  width: 76px;
+  height: 76px;
+  font-size: 28px;
+  margin-bottom: 46px;
+}
+
+.kawsar-multicam-program .kawsar-guest-avatar-circle {
+  white-space: nowrap;
+  text-align: center;
+  font-size: 34px;
+}
+
+.kawsar-guest-tile {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #111827, #0b132b);
+  border: 3px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kawsar-guest-tile.speaking {
+  border-color: var(--eo-accent, #facc15);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35), 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.kawsar-guest-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.kawsar-guest-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: radial-gradient(circle at center, #1e293b 0%, #090e1a 80%);
+}
+
+.kawsar-guest-avatar-circle {
+  width: 112px;
+  height: 112px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--eo-primary, #b91c1c), #1d4ed8);
+  color: #ffffff;
+  font-size: 40px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+}
+
+.kawsar-guest-standby {
+  font-size: 20px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.kawsar-guest-loc-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.kawsar-guest-screen-tag {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 5px 14px;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.kawsar-guest-lower {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  max-width: calc(100% - 32px);
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: rgba(10, 15, 30, 0.9);
+  border-left: 6px solid var(--eo-primary, #b91c1c);
+}
+
+.kawsar-guest-name {
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.kawsar-guest-role {
+  font-size: 18px;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.kawsar-multicam-program {
+  position: absolute;
+  inset: 0;
+  background: #020617;
+}
+
+.kawsar-cam-tally {
+  position: absolute;
+  top: 34px;
+  left: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: rgba(220, 38, 38, 0.9);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* Phase 5: Live Auto Subtitles & SRT Field Fallback Slate */
+.kawsar-caption-box {
+  position: absolute;
+  left: 50%;
+  bottom: 328px;
+  transform: translateX(-50%);
+  max-width: 1420px;
+  width: fit-content;
+  z-index: 46;
+  padding: 12px 28px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.38;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  animation: kawsarSlideUp 0.2s ease;
+}
+
+.kawsar-caption-interim {
+  opacity: 0.78;
+  font-style: italic;
+}
+
+.kawsar-caption-translated {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.8em;
+  color: #fde047;
+  font-weight: 600;
+}
+
+.kawsar-srt-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 88;
+  background: radial-gradient(circle at center, #0f172a 0%, #020617 85%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 72px;
+  color: #f8fafc;
+}
+
+.kawsar-srt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 26px;
+  border-radius: 999px;
+  background: #d97706;
+  color: #0f172a;
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+/* Phase 7: Live SuperChat, Facebook Stars, Twitch Bits & bKash/Nagad Donation Alerts */
+.kawsar-donation-alert {
+  position: absolute;
+  top: 130px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 620px;
+  max-width: 960px;
+  z-index: 75;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.96));
+  border: 3px solid #facc15;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+  animation: kawsarSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kawsar-donation-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 26px;
+  background: linear-gradient(90deg, #b91c1c, #ea580c);
+  color: #ffffff;
+}
+
+.kawsar-donation-alert.kind-youtube_superchat .kawsar-donation-head {
+  background: linear-gradient(90deg, #dc2626, #f59e0b);
+}
+.kawsar-donation-alert.kind-facebook_stars .kawsar-donation-head {
+  background: linear-gradient(90deg, #1d4ed8, #7c3aed);
+}
+.kawsar-donation-alert.kind-twitch_bits .kawsar-donation-head {
+  background: linear-gradient(90deg, #7c3aed, #ec4899);
+}
+.kawsar-donation-alert.kind-bkash_donation .kawsar-donation-head {
+  background: linear-gradient(90deg, #e2136e, #be185d);
+}
+.kawsar-donation-alert.kind-nagad_donation .kawsar-donation-head {
+  background: linear-gradient(90deg, #ea580c, #dc2626);
+}
+
+.kawsar-donation-badge {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.kawsar-donation-amount {
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 28px;
+  font-weight: 900;
+  color: #fef08a;
+}
+
+.kawsar-donation-body {
+  padding: 18px 26px;
+  color: #f8fafc;
+}
+
+.kawsar-donation-sender {
+  font-size: 30px;
+  font-weight: 800;
+  color: #facc15;
+  margin-bottom: 6px;
+}
+
+.kawsar-donation-msg {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Phase 9: Election Seat Tally, Market Strip & 64-District Prayer/Iftar Badge */
+.kawsar-prayer-badge {
+  position: absolute;
+  top: 112px;
+  right: 52px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: rgba(6, 78, 59, 0.92);
+  border: 2px solid #34d399;
+  color: #ecfdf5;
+  font-size: 20px;
+  font-weight: 700;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.kawsar-prayer-city {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: #10b981;
+  color: #022c22;
+  font-weight: 900;
+}
+
+.kawsar-prayer-next {
+  color: #fef08a;
+  font-weight: 800;
+}
+
+.kawsar-prayer-sep {
+  opacity: 0.45;
+}
+
+.kawsar-market-strip {
+  position: absolute;
+  top: 112px;
+  left: 52px;
+  z-index: 39;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.kawsar-market-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #38bdf8;
+  margin-bottom: 8px;
+}
+
+.kawsar-market-items {
+  display: flex;
+  gap: 18px;
+}
+
+.kawsar-market-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kawsar-market-label {
+  font-size: 14px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.kawsar-market-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.kawsar-market-chg {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.kawsar-market-chg.dir-up {
+  color: #4ade80;
+}
+.kawsar-market-chg.dir-down {
+  color: #f87171;
+}
+.kawsar-market-chg.dir-flat {
+  color: #cbd5e1;
+}
+
+.kawsar-election-board {
+  position: absolute;
+  top: 185px;
+  right: 52px;
+  width: 680px;
+  z-index: 44;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(11, 18, 36, 0.95);
+  border: 2px solid var(--eo-accent, #facc15);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+  animation: kawsarSlideUp 0.3s ease;
+}
+
+.kawsar-election-head {
+  padding: 14px 22px;
+  background: linear-gradient(90deg, var(--eo-primary, #b91c1c), #1e293b);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.kawsar-election-title {
+  font-size: 24px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.kawsar-election-sub {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.kawsar-election-count {
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fef08a;
+  font-size: 18px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.kawsar-party-bars {
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kawsar-party-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.kawsar-party-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.kawsar-party-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+}
+
+.kawsar-party-seats {
+  color: #cbd5e1;
+  font-size: 18px;
+}
+
+.kawsar-party-seats strong {
+  color: #fef08a;
+  font-size: 23px;
+}
+
+.kawsar-party-track {
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.kawsar-party-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.kawsar-market-grid {
+  padding: 18px 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.kawsar-market-card {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.kawsar-mc-label {
+  font-size: 16px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.kawsar-mc-val {
+  font-size: 28px;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 4px 0;
+}
+
+
+
+
