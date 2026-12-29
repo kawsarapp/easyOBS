@@ -1,0 +1,24 @@
+{
+  "name": "@kawsar/obs-bridge",
+  "version": "0.1.0",
+  "description": "Cross-platform (Windows & Linux) OBS WebSocket v5 bridge and Profile/Scene Collection injector for easyOBS by Kawsar",
+  "author": "Kawsar",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@kawsar/shared": "*",
+    "obs-websocket-js": "^5.0.6"
+  }
+}
