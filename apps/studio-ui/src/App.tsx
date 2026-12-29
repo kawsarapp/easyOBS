@@ -6,6 +6,7 @@ import {
   Bot,
   Gauge,
   Globe,
+  HelpCircle,
   Image as ImageIcon,
   LayoutTemplate,
   ListChecks,
@@ -54,6 +55,7 @@ import { CardsAndQrTab } from "./components/CardsAndQrTab.js";
 import { DesignBrandTab } from "./components/DesignBrandTab.js";
 import { GuestAndCamTab } from "./components/GuestAndCamTab.js";
 import { GuestJoinView } from "./components/GuestJoinView.js";
+import { HelpGuideModal } from "./components/HelpGuideModal.js";
 import { MobileCamView } from "./components/MobileCamView.js";
 import { MultiPlatformTab } from "./components/MultiPlatformTab.js";
 import { OnboardingWizardModal } from "./components/OnboardingWizardModal.js";
@@ -118,7 +120,11 @@ export function App() {
   const [prompterView] = useState(
     () => new URLSearchParams(window.location.search).get("view") === "prompter"
   );
+  const [helpView] = useState(
+    () => new URLSearchParams(window.location.search).get("view") === "help"
+  );
   const [wizardOpen, setWizardOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   const [toast, setToast] = useState("");
   const [qrInfo, setQrInfo] = useState<NetworkQrInfo | null>(null);
   const [brands, setBrands] = useState<BrandSummary[]>([]);
@@ -442,6 +448,16 @@ export function App() {
     return <TeleprompterView />;
   }
 
+  // Dedicated Offline Help & Connection Guide (`/?view=help`)
+  if (helpView) {
+    return (
+      <>
+        <HelpGuideModal open standalone copyText={copyText} />
+        {toast && <div className="eo-toast">{toast}</div>}
+      </>
+    );
+  }
+
   // Dedicated Zero-App Guest Join Portal (`/?view=guest&room=...&token=...`)
   if (guestJoinView) {
     return (
@@ -628,6 +644,10 @@ export function App() {
 
           <button className="eo-btn" onClick={() => setWizardOpen(true)}>
             <Sparkles size={14} /> উইজার্ড
+          </button>
+
+          <button className="eo-btn" onClick={() => setHelpOpen(true)}>
+            <HelpCircle size={14} /> হেল্প ও গাইড
           </button>
 
           <button className="eo-btn" onClick={() => setDockMode((v) => !v)}>
@@ -1219,6 +1239,12 @@ export function App() {
         updateDraft={updateDraft}
         onPushLive={pushLive}
         notify={notify}
+      />
+
+      <HelpGuideModal
+        open={helpOpen}
+        onClose={() => setHelpOpen(false)}
+        copyText={copyText}
       />
 
       {toast && <div className="eo-toast">{toast}</div>}
