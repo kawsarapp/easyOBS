@@ -56,6 +56,7 @@ npm run start:watchdog
 - **OBS Custom Browser Dock:** `http://127.0.0.1:4780/?dock=1`
 - **Mobile Touch Deck:** `http://127.0.0.1:4780/?view=touch`
 - **Mirrored Anchor Teleprompter:** `http://127.0.0.1:4780/?view=prompter`
+- **Built-In Offline Help & Setup Guide:** `http://127.0.0.1:4780/?view=help` (or click **`হেল্প ও গাইড`** in the Studio top bar)
 - **OBS Browser Source (News 16:9):** `http://127.0.0.1:4780/overlay/?aspect=16x9&mode=live`
 - **OBS Browser Source (News 9:16):** `http://127.0.0.1:4780/overlay/?aspect=9x16&mode=live`
 - **OBS Browser Source (Sports):** `http://127.0.0.1:4780/overlay/?view=sports&aspect=16x9&mode=live`
@@ -78,6 +79,7 @@ powershell -ExecutionPolicy Bypass -File scripts\package-windows.ps1
 ---
 
 ## Documentation
+- **[সম্পূর্ণ সেটআপ ও কানেকশন গাইড — Windows, Linux, OBS ও ৯ প্ল্যাটফর্ম (বাংলা)](./docs/SETUP_AND_CONNECT_BN.md)**
 - [বাংলা ইউজার গাইড (Bengali Guide)](./docs/USER_GUIDE_BN.md)
 - [English User Guide](./docs/USER_GUIDE_EN.md)
 - [Architecture](./docs/ARCHITECTURE.md)
